@@ -81,6 +81,43 @@ footer{background:var(--mask-deep);color:#9db5a6;font-size:14px;padding:0 0 32px
   .traces path{animation:none;stroke-dashoffset:0}
   html{scroll-behavior:auto}
 }
+@media print{
+  @page{size:letter;margin:.5in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  nav,.traces,.hero .btns{display:none}
+  .wrap{max-width:none;padding:0}
+  .hero{background:#fff;color:var(--ink)}
+  .hero .wrap{display:block;min-height:0;padding:0 0 14pt;border-bottom:2pt solid var(--copper)}
+  .hero h1{font-size:40pt;margin:0 0 8pt}
+  .hero h1 br{display:none}
+  .hero p{color:var(--ink);max-width:none;margin:0}
+  section{padding:14pt 0;border-bottom:0}
+  #about{break-inside:avoid}
+  .skills dd{font-size:10pt}
+  h2{font-size:22pt;margin-bottom:12pt;break-after:avoid}
+  .project,.project:nth-of-type(even){grid-template-columns:1.1fr 1fr;gap:16pt;padding:14pt 0;break-inside:avoid}
+  .project:nth-of-type(even) .shots{order:0}
+  .project h3{font-size:16pt}
+  .project li,.exp li{margin-bottom:4pt}
+  .shots{gap:6pt;grid-template-columns:repeat(3,1fr)}
+  .shots .wide{grid-column:span 3}
+  .shots img{border-color:#999;aspect-ratio:3/2}
+  .shots .wide img{aspect-ratio:2/1}
+  figcaption{font-size:8pt}
+  .exp{gap:24pt}
+  .exp h3{font-size:13pt;break-after:avoid}
+  .exp ul,.exp p{font-size:10.5pt}
+  .exp div>*{break-inside:avoid}
+  .about{gap:24pt}
+  .contact{background:#fff;color:var(--ink);padding:18pt 0}
+  .contact p{color:var(--ink)}
+  .contact .btns{display:block}
+  .contact .btn{display:block;padding:0;border:0;background:none;color:var(--ink);font-weight:600;margin-bottom:4pt}
+  .contact .btn[href="resume.pdf"]{display:none}
+  .contact a[href^="https"]::after{content:": " attr(href);font-weight:400}
+  footer{background:#fff;color:#666}
+}
 </style>
 </head>
 <body>
@@ -93,6 +130,7 @@ footer{background:var(--mask-deep);color:#9db5a6;font-size:14px;padding:0 0 32px
       <li><a href="#experience">Experience</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="#" onclick="window.print();return false">Save as PDF</a></li>
     </ul>
   </div>
 </nav>
@@ -100,7 +138,7 @@ footer{background:var(--mask-deep);color:#9db5a6;font-size:14px;padding:0 0 32px
 <header class="hero">
   <div class="wrap">
     <div>
-      <h1>Evan<br>Breeze</h1>
+      <h1>Evan <br>Breeze</h1>
       <p>Electrical engineering student at Purdue. I design circuit boards, PLC controls and test hardware for cars, drones and factory equipment.</p>
       <div class="btns">
         <a class="btn fill" href="#projects">See my projects</a>
