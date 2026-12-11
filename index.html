@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evan Breeze | Electrical Engineering Portfolio</title>
+<meta name="description" content="Evan Breeze, Electrical Engineering at Purdue. Embedded systems, PCB design, telemetry and test hardware for defense, aerospace and motorsport.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#edf0ea; --ink:#15211b; --mask:#1d5a40; --mask-deep:#123a29;
+  --copper:#b4692f; --silk:#f6f7f2; --muted:#51625a; --rule:#c9d1c8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--board);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif}
+h1,h2,h3,nav,.btn,.tag{font-family:"Archivo",system-ui,sans-serif}
+a{color:inherit}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--board);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav b{font-weight:800;letter-spacing:.01em}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--copper)}
+
+.hero{background:var(--mask-deep);color:var(--silk);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;min-height:520px;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(48px,8vw,96px);line-height:.92;margin:0 0 24px;font-weight:900;font-stretch:88%;letter-spacing:-.02em}
+.hero p{max-width:34ch;margin:0 0 28px;color:#d4ded6}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--copper);border-radius:2px}
+.btn.fill{background:var(--copper);color:#fff}
+.btn:hover{background:var(--silk);color:var(--mask-deep);border-color:var(--silk)}
+.traces{width:100%;height:auto}
+.traces path{fill:none;stroke:var(--copper);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease-out forwards}
+.traces path:nth-child(2){animation-delay:.3s}.traces path:nth-child(3){animation-delay:.6s}
+.traces path:nth-child(4){animation-delay:.9s}.traces path:nth-child(5){animation-delay:1.2s}
+.traces circle{fill:var(--mask-deep);stroke:#e3b27f;stroke-width:5}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+section{padding:72px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 32px;font-weight:800;font-stretch:90%;letter-spacing:-.01em}
+.about{display:grid;grid-template-columns:2fr 1fr;gap:48px}
+.facts{margin:0;padding:0;list-style:none;border-left:3px solid var(--copper);padding-left:20px}
+.facts li{margin-bottom:14px;font-size:16px}
+.facts b{display:block;font-family:"Archivo",sans-serif;font-size:15px}
+
+.project{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;padding:40px 0;border-top:1px solid var(--rule)}
+.project:first-of-type{border-top:0;padding-top:0}
+.project:nth-of-type(even){grid-template-columns:1fr 1.15fr}
+.project:nth-of-type(even) .shots{order:2}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.shots figure{margin:0}
+.shots .ph{aspect-ratio:4/3;background:var(--mask);color:#cfe0d5;display:grid;place-items:center;text-align:center;font:600 13px/1.3 "Archivo",sans-serif;padding:8px;border:1px dashed #8fb59f}
+.shots .wide{grid-column:span 2}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.project h3{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:800}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mask);margin:0 14px 10px 0}
+.project ul{margin:12px 0 0;padding-left:20px}
+.project li{margin-bottom:8px}
+.status{font-size:15px;color:var(--muted);margin:0}
+
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.exp h3{font-size:20px;margin:0 0 4px}
+.exp p{margin:0 0 20px;font-size:16px}
+.exp .when{color:var(--muted);font-size:15px}
+
+.contact{background:var(--mask-deep);color:var(--silk);border:0}
+.contact h2{margin-bottom:16px}
+.contact p{max-width:46ch;color:#d4ded6}
+footer{background:var(--mask-deep);color:#9db5a6;font-size:14px;padding:0 0 32px}
+
+@media (max-width:820px){
+  .hero .wrap,.about,.project,.project:nth-of-type(even),.exp{grid-template-columns:1fr}
+  .project:nth-of-type(even) .shots{order:0}
+  nav ul{gap:14px;font-size:14px}
+  .traces{max-width:360px}
+}
+@media (prefers-reduced-motion:reduce){
+  .traces path{animation:none;stroke-dashoffset:0}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <b>Evan Breeze</b>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Evan<br>Breeze</h1>
+      <p>Electrical engineering student at Purdue. I design boards, firmware and test hardware for cars, drones and industrial equipment.</p>
+      <div class="btns">
+        <a class="btn fill" href="#projects">See my projects</a>
+        <a class="btn" href="resume.pdf">Download resume</a>
+      </div>
+    </div>
+    <svg class="traces" viewBox="0 0 400 360" role="img" aria-label="Decorative copper circuit traces connecting four pads">
+      <path pathLength="1" d="M30 60 H140 L190 110 H300 L350 60"/>
+      <path pathLength="1" d="M30 180 H120 L160 140 H260 L300 180 H370"/>
+      <path pathLength="1" d="M30 300 H200 L240 260 H370"/>
+      <path pathLength="1" d="M140 60 V20 H260"/>
+      <path pathLength="1" d="M200 300 V340 H340"/>
+      <circle cx="30" cy="60" r="12"/><circle cx="350" cy="60" r="12"/>
+      <circle cx="30" cy="180" r="12"/><circle cx="370" cy="180" r="12"/>
+      <circle cx="30" cy="300" r="12"/><circle cx="370" cy="260" r="12"/>
+      <circle cx="260" cy="20" r="12"/><circle cx="340" cy="340" r="12"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <div class="shots">
+        <figure class="wide"><div class="ph">PLACEHOLDER<br>assets/egt-board-render.jpg</div></figure>
+        <figure><div class="ph">PLACEHOLDER<br>assets/egt-schematic.png</div></figure>
+        <figure><div class="ph">PLACEHOLDER<br>assets/egt-layout.png</div></figure>
+      </div>
+      <div>
+        <h3>EGT acquisition board</h3>
+        <span class="tag">Purdue Formula SAE</span><span class="tag">Altium Designer</span>
+        <p class="status">Design complete; fabrication and testing planned.</p>
+        <ul>
+          <li>Custom exhaust gas temperature board built around an STM32H730, a MAX31856 thermocouple converter and a TCAN3404 CAN transceiver.</li>
+          <li>Protected the CAN lines with TPD2E1B06 TVS diodes.</li>
+          <li>Routed a 4-layer stackup with controlled CAN routing and Molex connector clearance.</li>
+          <li>Prepared the JLCPCB bill of materials and drafted sponsor outreach for parts.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shots">
+        <figure class="wide"><div class="ph">PLACEHOLDER<br>assets/telemetry-board.jpg</div></figure>
+        <figure><div class="ph">PLACEHOLDER<br>assets/telemetry-range-test.jpg</div></figure>
+        <figure><div class="ph">PLACEHOLDER<br>assets/x500-drones.jpg</div></figure>
+      </div>
+      <div>
+        <h3>Drone telemetry boards</h3>
+        <span class="tag">NSDS VIP drone swarm team</span><span class="tag">ESP32-C5</span>
+        <ul>
+          <li>Designed boards that read telemetry from a flight controller and send it over Wi-Fi to a ground-station router and laptop, which sends feedback back.</li>
+          <li>Tested range at about 650 ft.</li>
+          <li>Now researching antenna boosters, diplexers and alternative microcontrollers to extend range and replace the outsourced ESP32-C5.</li>
+          <li>Designing to a 1 W FCC Part 15 power limit.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shots">
+        <figure class="wide"><div class="ph">PLACEHOLDER<br>assets/test-bench.jpg</div></figure>
+        <figure><div class="ph">PLACEHOLDER<br>assets/plasma-cutter.jpg</div></figure>
+        <figure><div class="ph">PLACEHOLDER<br>assets/test-results.png</div></figure>
+      </div>
+      <div>
+        <h3>Plasma cutter test bench</h3>
+        <span class="tag">Lincoln Electric</span><span class="tag">Plant Engineering intern</span>
+        <ul>
+          <li>Worked on a plasma cutter project as a plant engineering intern.</li>
+          <li>Built a test bench for it. [Add what it measured and what you built.]</li>
+          <li>[Add one result you can share publicly.]</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shots">
+        <figure class="wide"><div class="ph">PLACEHOLDER<br>assets/camera-build.jpg</div></figure>
+        <figure><div class="ph">PLACEHOLDER<br>assets/camera-dashboard.png</div></figure>
+        <figure><div class="ph">PLACEHOLDER<br>assets/camera-detection.png</div></figure>
+      </div>
+      <div>
+        <h3>Wi-Fi surveillance camera</h3>
+        <span class="tag">Personal project</span><span class="tag">Raspberry Pi Zero 2W</span>
+        <ul>
+          <li>Pi Zero 2W and Pi Camera 3 running OpenCV motion detection with a Flask interface.</li>
+          <li>Uploads footage through the Google Drive API.</li>
+          <li>Reached 98% motion detection accuracy.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shots">
+        <figure class="wide"><div class="ph">PLACEHOLDER<br>assets/field-vision-prototype.jpg</div></figure>
+        <figure><div class="ph">PLACEHOLDER<br>assets/field-vision-sensor.jpg</div></figure>
+        <figure><div class="ph">PLACEHOLDER<br>assets/field-vision-diagram.png</div></figure>
+      </div>
+      <div>
+        <h3>Field Vision helmet sensor</h3>
+        <span class="tag">Embedded Systems @ Purdue</span>
+        <ul>
+          <li>Team project building an in-helmet collision sensor.</li>
+          <li>[Add your role, the sensor you chose and what you tested.]</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="exp">
+      <div>
+        <h3>Plant Engineering Intern, Lincoln Electric</h3>
+        <p class="when">May 2026 to present</p>
+        <p>Plasma cutter project and test bench work.</p>
+
+        <h3>Peer Mentor, Bechtel Innovation and Design Center</h3>
+        <p class="when">October 2026 to present</p>
+        <p>Helping students in the electronics lab.</p>
+      </div>
+      <div>
+        <h3>Electronics Subteam, Purdue Formula SAE</h3>
+        <p class="when">November 2025 to present</p>
+        <p>EGT acquisition board and custom dashboard board.</p>
+
+        <h3>NSDS Drone Swarm Team</h3>
+        <p class="when">February 2026 to present</p>
+        <p>Telemetry hardware for a drone light show.</p>
+
+        <h3>Electrical Lead, FRC Team 9040 STEAMpunks Alpha</h3>
+        <p class="when">September 2023 to June 2025</p>
+        <p>Electrical lead and builder. The team earned the FIRST Think Award and Motivate Award.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p>I'm an electrical engineering student at Purdue who grew up in Irvine, California. I started in FIRST Robotics, wiring robots and mentoring younger students in my high school makerspace, and I've been drawn to hardware that has to work in harsh conditions ever since.</p>
+      <p>I'm aiming for defense, aerospace and motorsport electronics, and I'm looking for an internship next summer.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Purdue University</b>B.S. Electrical Engineering, class of 2029</li>
+      <li><b>3.93 GPA</b>Dean's List and Semester Honors, Fall 2025 and Spring 2026</li>
+      <li><b>Tools</b>Altium Designer, SPICE, OpenCV, Flask</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm looking for hardware and embedded internships. Email is the fastest way to reach me.</p>
+    <div class="btns">
+      <a class="btn fill" href="mailto:YOUR_EMAIL@purdue.edu">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a>
+      <a class="btn" href="https://github.com/YOUR-USERNAME">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Evan Breeze</div></footer>
+</body>
+</html>
